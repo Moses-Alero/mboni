@@ -1,0 +1,64 @@
+---
+// ---------------------------------------------------------------------------
+// JSON-LD Structured Data (Person schema) — critical for personal brand SEO
+// Renders a <script type="application/ld+json"> block
+// ---------------------------------------------------------------------------
+import { PERSON, SITE } from "../data/site.config";
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+const pageUrl = `${SITE.url}${path}`;
+const imageUrl = `${SITE.url}${PERSON.photo.url}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PERSON.name,
+  givenName: PERSON.givenName,
+  familyName: PERSON.familyName,
+  jobTitle: PERSON.jobTitle,
+  worksFor: {
+    "@type": "Organization",
+    name: PERSON.employer,
+  },
+  nationality: PERSON.nationality,
+  birthDate: PERSON.birthDate,
+  birthPlace: {
+    "@type": "Place",
+    name: PERSON.birthPlace,
+  },
+  description:
+    `${PERSON.jobTitle} at ${PERSON.employer} with over ${PERSON.career.flightHours.toLocaleString()} flight hours. Maltese-American aviation professional based in ${PERSON.residence}.`,
+  image: imageUrl,
+  url: pageUrl,
+  sameAs: [
+    // Add social profiles here as they're created:
+    // "https://linkedin.com/in/...",
+    // "https://twitter.com/...",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Miami",
+    addressRegion: "Florida",
+    addressCountry: "US",
+  },
+  alumniOf: PERSON.education.map((edu) => ({
+    "@type": "CollegeOrUniversity",
+    name: (edu as any).institution ?? (edu as any).institution,
+  })),
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "Airline Captain",
+    occupationLocation: {
+      "@type": "City",
+      name: "Miami",
+    },
+    skills: "Commercial Aviation, Flight Operations, Crew Resource Management",
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 2)} />

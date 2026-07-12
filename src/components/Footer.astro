@@ -1,0 +1,30 @@
+---
+// ---------------------------------------------------------------------------
+// Footer — minimal, elegant
+// ---------------------------------------------------------------------------
+import { PERSON } from "../data/site.config";
+---
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Logo -->
+      <span
+        class="text-lg font-bold tracking-[0.15em] uppercase text-ink"
+        style="font-family: 'Cormorant Garamond', 'Playfair Display', serif;"
+      >
+        BONNICI
+      </span>
+
+      <!-- Meta -->
+      <p class="text-xs text-ink-muted tracking-wider uppercase m-0 text-center">
+        {PERSON.jobTitle} &middot; {PERSON.employer} &middot; {PERSON.residence}
+      </p>
+
+      <!-- Copyright -->
+      <p class="text-xs text-ink-muted/60 m-0">
+        &copy; {new Date().getFullYear()}
+      </p>
+    </div>
+  </div>
+</footer>

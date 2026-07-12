@@ -1,0 +1,205 @@
+---
+// ---------------------------------------------------------------------------
+// Experience Page — premium editorial timeline
+// ---------------------------------------------------------------------------
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGES, PERSON } from "../data/site.config";
+
+const page = PAGES.experience;
+const yearsAtAA = new Date().getFullYear() - PERSON.career.startYear;
+const hoursFormatted = PERSON.career.flightHours.toLocaleString();
+---
+
+<BaseLayout title={page.title} description={page.description} path={page.path}>
+  <section style="padding-top: 10rem; padding-bottom: 6rem;">
+    <div class="container-wide">
+      <!-- Page Header -->
+      <header class="mb-20 reveal">
+        <p class="hero-label">Portfolio</p>
+        <h1>Aviation Career</h1>
+        <p class="text-lg mt-6" style="max-width: 560px;">
+          {yearsAtAA}+ years at {PERSON.employer} &mdash; from First Officer to{" "}
+          {PERSON.career.currentPosition}
+        </p>
+      </header>
+
+      <!-- Key Stats -->
+      <section aria-labelledby="stats-heading" class="mb-24 reveal">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-px"
+          style="background: var(--color-border);"
+        >
+          <div class="bg-cream p-10 md:p-14 text-center">
+            <div
+              class="text-5xl md:text-6xl font-bold text-gold mb-3"
+              style="font-family: 'Cormorant Garamond', serif;"
+            >
+              {hoursFormatted}+
+            </div>
+            <p class="text-xs uppercase tracking-[0.15em] text-ink-muted m-0">
+              Total Flight Hours
+            </p>
+          </div>
+          <div class="bg-cream p-10 md:p-14 text-center">
+            <div
+              class="text-5xl md:text-6xl font-bold text-gold mb-3"
+              style="font-family: 'Cormorant Garamond', serif;"
+            >
+              {yearsAtAA}+
+            </div>
+            <p class="text-xs uppercase tracking-[0.15em] text-ink-muted m-0">
+              Years at {PERSON.employer}
+            </p>
+          </div>
+          <div class="bg-cream p-10 md:p-14 text-center">
+            <div
+              class="text-5xl md:text-6xl font-bold text-gold mb-3"
+              style="font-family: 'Cormorant Garamond', serif;"
+            >
+              {PERSON.career.currentPosition}
+            </div>
+            <p class="text-xs uppercase tracking-[0.15em] text-ink-muted m-0">
+              Current Position
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Career Overview -->
+      <section aria-labelledby="overview-heading" class="mb-20 reveal">
+        <h2 id="overview-heading" class="mb-8 text-4xl">
+          Career Overview
+        </h2>
+        <div class="space-y-5 text-lg leading-relaxed" style="max-width: 640px;">
+          <p>
+            <strong class="text-ink">{PERSON.name}</strong> has dedicated over{" "}
+            {yearsAtAA} years to commercial aviation, all with{" "}
+            <strong class="text-ink">{PERSON.employer}</strong>. Since{" "}
+            {PERSON.career.startYear}, he has demonstrated exceptional skill,
+            leadership and professionalism in the cockpit.
+          </p>
+          <p>
+            His most significant professional achievement came when he was{" "}
+            <strong class="text-ink"
+              >{PERSON.career.keyMilestone.toLowerCase()}</strong
+            >
+            {" "}&mdash; a testament to his expertise and dedication to the
+            aviation industry.
+          </p>
+        </div>
+      </section>
+
+      <!-- Career Timeline -->
+      <section aria-labelledby="timeline-heading" class="reveal">
+        <h2 id="timeline-heading" class="mb-12 text-4xl">
+          Career Milestones
+        </h2>
+
+        <div class="space-y-16">
+          <!-- Milestone 1 -->
+          <div
+            class="grid md:grid-cols-[120px_1fr] gap-8 items-start"
+          >
+            <div
+              class="text-5xl font-bold text-gold"
+              style="font-family: 'Cormorant Garamond', serif;"
+            >
+              {PERSON.career.startYear}
+            </div>
+            <div>
+              <h3
+                class="text-2xl mb-3"
+                style="font-family: 'Cormorant Garamond', serif;"
+              >
+                Joined {PERSON.employer}
+              </h3>
+              <p class="text-ink-muted m-0" style="max-width: 480px;">
+                Began his career with {PERSON.employer} as a commercial airline
+                pilot. The start of a lifelong dedication to aviation
+                excellence.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div
+            class="grid md:grid-cols-[120px_1fr] gap-8 items-start"
+          >
+            <div
+              class="text-5xl font-bold text-gold"
+              style="font-family: 'Cormorant Garamond', serif;"
+            >
+              &uarr;
+            </div>
+            <div>
+              <h3
+                class="text-2xl mb-3"
+                style="font-family: 'Cormorant Garamond', serif;"
+              >
+                Promoted to {PERSON.career.currentPosition}
+              </h3>
+              <p class="text-ink-muted m-0" style="max-width: 480px;">
+                {PERSON.career.keyMilestone}.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div
+            class="grid md:grid-cols-[120px_1fr] gap-8 items-start"
+          >
+            <div
+              class="text-5xl font-bold text-gold"
+              style="font-family: 'Cormorant Garamond', serif;"
+            >
+              {hoursFormatted}
+            </div>
+            <div>
+              <h3
+                class="text-2xl mb-3"
+                style="font-family: 'Cormorant Garamond', serif;"
+              >
+                Flight Hours Milestone
+              </h3>
+              <p class="text-ink-muted m-0" style="max-width: 480px;">
+                Achieved a significant career milestone &mdash; over{" "}
+                {hoursFormatted} total flight hours as an airline captain.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="reveal mt-20">
+        <a href="/contact/" class="btn-premium">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initReveal() {
+    const els = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    els.forEach((el) => observer.observe(el));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initReveal);
+  } else {
+    initReveal();
+  }
+</script>

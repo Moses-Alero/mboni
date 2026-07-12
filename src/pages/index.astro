@@ -1,0 +1,87 @@
+---
+// ---------------------------------------------------------------------------
+// Home Page — premium editorial hero with Framer Motion
+// ---------------------------------------------------------------------------
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/HeroSection";
+import AboutSection from "../components/AboutSection";
+import CareerMilestones from "../components/CareerMilestones";
+import { PAGES, PERSON } from "../data/site.config";
+
+const page = PAGES.home;
+const yearsAtAA = new Date().getFullYear() - PERSON.career.startYear;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  heroNav={true}
+>
+  <!-- ================================================================= -->
+  <!-- Hero Section — Framer Motion React component                      -->
+  <!-- ================================================================= -->
+  <HeroSection
+    name={`${PERSON.givenName} ${PERSON.familyName}`}
+    title={PERSON.jobTitle}
+    description={`A Maltese-American airline captain with over 25,000 flight hours across a career spanning more than 30 years in commercial aviation.`}
+    bgUrl="/images/Background.png"
+    counter1Target={25}
+    counter1Label="Flight Hour"
+    counter2Target={34}
+    counter2Label={`Year at\nAmerican airline`}
+    client:load
+  />
+
+  <!-- ================================================================= -->
+  <!-- About Section — Framer Motion React component                    -->
+  <!-- ================================================================= -->
+  <AboutSection
+    label="ABOUT ME"
+    heading="A life dedicated
+to aviation."
+    paragraphs={[
+      "Born in Valletta, Malta, my passion for flying has taken me across the world.",
+      "From flight training in Florida to becoming a Captain at American Airlines, it has been a journey built on discipline, responsibility, and a lifelong love for the skies.",
+    ]}
+    ctaText="DISCOVER MY JOURNEY"
+    ctaHref="/about/"
+    imageUrl="/images/mikiel-bonnici.png"
+    client:load
+  />
+
+  <!-- ================================================================= -->
+  <!-- Career Milestones — Framer Motion React component                -->
+  <!-- ================================================================= -->
+  <CareerMilestones
+    label="CAREER"
+    heading="Milestones"
+    description="A timeline of dedication, expertise and passion for aviation."
+    milestones={[
+      {
+        value: String(PERSON.career.startYear),
+        title: "Joined American Airlines",
+        description:
+          "Began his professional aviation career as a commercial airline pilot with one of the world's largest carriers.",
+      },
+      {
+        value: PERSON.career.currentPosition,
+        title: "Promoted to Captain",
+        description:
+          "Promoted from First Officer to Captain after years of experience, discipline and dedication.",
+      },
+      {
+        value: "",
+        title: "Flight Hours",
+        description:
+          "A remarkable milestone representing more than 25,000 hours safely flying passengers around the world.",
+        animateCounter: true,
+        counterTarget: PERSON.career.flightHours,
+        counterSuffix: "+",
+      },
+    ]}
+    ctaText="VIEW FULL EXPERIENCE"
+    ctaHref="/experience/"
+    client:load
+  />
+</BaseLayout>

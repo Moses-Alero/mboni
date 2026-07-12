@@ -1,0 +1,61 @@
+---
+// ---------------------------------------------------------------------------
+// About Page — Story/chapter format
+// Follows layout spec: /DesignSystem/AboutLayout.md
+// ---------------------------------------------------------------------------
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AboutPage from "../components/AboutPage";
+import { PAGES, PERSON } from "../data/site.config";
+
+const page = PAGES.about;
+---
+
+<BaseLayout title={page.title} description={page.description} path={page.path}>
+  <AboutPage
+    eyebrow="THE JOURNEY"
+    headline1="From the island of Malta"
+    headline2="to the flight deck."
+    subline="A Maltese-American aviator whose career spans more than three decades — built on discipline, curiosity, and a quiet love for the skies."
+    chapters={[
+      {
+        badge: "01 · MLA",
+        title: "The Island",
+        paragraph: `<strong>Born in Valletta, Malta</strong> on January 20, 1962, Mikiel Bonnici grew up surrounded by the Mediterranean Sea. A dual citizen of Malta and the United States, his early years on the island instilled values of <strong>resilience, curiosity, and precision</strong> — qualities that would later define his approach to aviation.`,
+        stamp: { code: "MLA", label: "Place of Birth", note1: "Valletta, Malta", note2: "Maltese-American" },
+      },
+      {
+        badge: "02 · DAB",
+        title: "Wings",
+        paragraph: `After earning his <strong>Bachelor of Science</strong> from the University of Malta, Mikiel crossed the Atlantic to pursue his dream of flying. He completed his professional flight training at <strong>Phoenix East Aviation</strong> in Daytona Beach, Florida — one of the premier aviation schools in the United States.`,
+        stamp: { code: "DAB", label: "Flight Training", note1: "Daytona Beach", note2: "Florida, USA" },
+        visas: [
+          { title: "Bachelor of Science", meta: "University of Malta" },
+          { title: "Flight Certification", meta: "Phoenix East Aviation" },
+        ],
+      },
+      {
+        badge: "03 · ORD",
+        title: "Rising Through the Ranks",
+        paragraph: `In <strong>${PERSON.career.startYear}</strong>, Mikiel joined American Airlines, beginning what would become a remarkable career. Starting as a <strong>First Officer in Chicago</strong>, his dedication and expertise led to promotion — he now serves as <strong>${PERSON.career.currentPosition}</strong>, having logged over 25,000 flight hours across three decades of commercial aviation.`,
+        stamp: { code: "ORD", label: "Career Base", note1: "Chicago, Illinois", note2: `First Officer → Captain` },
+      },
+      {
+        badge: "04 · MIA",
+        title: "Home",
+        paragraph: `Now based in <strong>${PERSON.residence}</strong>, Mikiel previously called <strong>${PERSON.formerResidence}</strong> home during his early years with the airline. He is <strong>${PERSON.maritalStatus.toLowerCase()}</strong> and the proud father of <strong>${PERSON.family.children[0].name}</strong> and grandfather to <strong>${PERSON.family.grandchildren[0].name}</strong>. When not in the cockpit, he finds joy in photography, reading, swimming, and of course — flying.`,
+        stamp: { code: "MIA", label: "Residence", note1: "Miami, Florida", note2: "Previously Chicago" },
+        lockets: [
+          { name: PERSON.family.children[0].name, role: `Daughter · ${PERSON.family.children[0].age}` },
+          { name: PERSON.family.grandchildren[0].name, role: `Grandson · ${PERSON.family.grandchildren[0].age}` },
+        ],
+        hobbies: [
+          { icon: "plane", label: "Flying" },
+          { icon: "photo", label: "Photography" },
+          { icon: "read", label: "Reading" },
+          { icon: "swim", label: "Swimming" },
+        ],
+      },
+    ]}
+    client:load
+  />
+</BaseLayout>

@@ -1,0 +1,500 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Mikiel Bonnici — Design System v1.0
+   Single source of truth for all visual tokens
+   ========================================================================= */
+
+@theme {
+  /* ---- Backgrounds ---- */
+  --color-bg-primary: #EDEAE5;
+  --color-bg-secondary: #F7F5F2;
+
+  /* ---- Accent ---- */
+  --color-gold: #C9A56A;
+  --color-gold-hover: #B78C52;
+
+  /* ---- Text ---- */
+  --color-ink: #111111;
+  --color-ink-secondary: #4D4D4D;
+  --color-ink-muted: #7A7A7A;
+  --color-white: #FFFFFF;
+
+  /* ---- Borders & Dividers ---- */
+  --color-border: #D8D2C8;
+  --color-divider: #D5CDBF;
+
+  /* About page tokens */
+  --color-paper: #f4efe3;
+  --color-paper-deep: #eae1cc;
+  --color-ink: #241f18;
+  --color-ink-soft: #6e6353;
+  --color-brass: #a9793b;
+  --color-brass-soft: #c79a5c;
+  --color-stamp: #1e3350;
+  --color-stamp-soft: #3c5573;
+  --color-rule: #d9ceb6;
+  --about-max-w: 1180px;
+
+  /* ---- Overlay ---- */
+  --color-overlay: rgba(0, 0, 0, 0.35);
+
+  /* ---- Spacing (design system) ---- */
+  --container-max: 1440px;
+  --content-max: 1280px;
+  --spacing-horizontal-desktop: 80px;
+  --spacing-horizontal-tablet: 48px;
+  --spacing-horizontal-mobile: 24px;
+  --spacing-vertical-desktop: 140px;
+  --spacing-vertical-tablet: 100px;
+  --spacing-vertical-mobile: 80px;
+
+  /* ---- Border Radius ---- */
+  --radius-button: 8px;
+  --radius-card: 16px;
+  --radius-portrait: 20px;
+
+  /* ---- Typography Scale ---- */
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-body: "Inter", "SF Pro Display", sans-serif;
+}
+
+/* =========================================================================
+   Base Layer
+   ========================================================================= */
+@layer base {
+  html {
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-bg-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Display headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 8vw, 6rem);   /* 52px mobile → 96px desktop */
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 5vw, 4rem);   /* 36px mobile → 64px desktop */
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  /* Body */
+  p {
+    color: var(--color-ink-secondary);
+    font-size: 1.125rem;                     /* 18px */
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  a:hover {
+    color: var(--color-gold);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  @media (max-width: 1024px) {
+    html { font-size: 16px; }
+  }
+
+  @media (max-width: 768px) {
+    html { font-size: 15px; }
+  }
+}
+
+/* =========================================================================
+   Accessibility — skip link
+   ========================================================================= */
+.skip-to-main {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  z-index: 9999;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-to-main:focus {
+  top: 0;
+}
+
+/* =========================================================================
+   Layout Containers
+   ========================================================================= */
+.container-wide {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--spacing-horizontal-desktop);
+}
+
+@media (max-width: 1024px) {
+  .container-wide {
+    padding: 0 var(--spacing-horizontal-tablet);
+  }
+}
+
+@media (max-width: 768px) {
+  .container-wide {
+    padding: 0 var(--spacing-horizontal-mobile);
+  }
+}
+
+/* =========================================================================
+   Section Spacing
+   ========================================================================= */
+.section-padding {
+  padding-top: var(--spacing-vertical-desktop);
+  padding-bottom: var(--spacing-vertical-desktop);
+}
+
+@media (max-width: 1024px) {
+  .section-padding {
+    padding-top: var(--spacing-vertical-tablet);
+    padding-bottom: var(--spacing-vertical-tablet);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-top: var(--spacing-vertical-mobile);
+    padding-bottom: var(--spacing-vertical-mobile);
+  }
+}
+
+/* =========================================================================
+   Alternate Section Background
+   ========================================================================= */
+.section-alt {
+  background-color: var(--color-bg-secondary);
+}
+
+/* =========================================================================
+   Premium Button (Design System)
+   ========================================================================= */
+.btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2.25rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: all 300ms ease;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn-premium:hover {
+  background: var(--color-gold);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+/* =========================================================================
+   Navigation Link Styles
+   ========================================================================= */
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 1.125rem;   /* 18px */
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--color-gold);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* =========================================================================
+   Navigation Scrolled State
+   ========================================================================= */
+.nav-scrolled {
+  background: rgba(237, 234, 229, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-scrolled .nav-link {
+  color: var(--color-ink);
+}
+
+.nav-scrolled .nav-link:hover {
+  color: var(--color-gold);
+}
+
+/* =========================================================================
+   Hero Section
+   ========================================================================= */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  z-index: 1;
+}
+
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Single-column hero grid (portrait removed) */
+.hero-grid {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.hero-grid > * {
+  max-width: 760px;
+}
+
+@media (max-width: 768px) {
+  .hero-grid {
+    padding-top: 6rem;
+  }
+}
+
+/* ---- Hero Label ---- */
+.hero-label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;       /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+}
+
+/* ---- Hero Heading ---- */
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: 3rem;   /* 48px */
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+  margin-bottom: 2rem;
+  max-width: none;
+}
+
+/* ---- Hero Body ---- */
+.hero-body {
+  font-family: var(--font-body);
+  font-size: 1rem;            /* 16px */
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 720px;
+  margin-bottom: 3rem;
+}
+
+/* ---- Stat Block ---- */
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);   /* 72px large stats */
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* =========================================================================
+   Scroll Indicator Capsule
+   ========================================================================= */
+.scroll-capsule {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 5.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  cursor: pointer;
+  background: transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.scroll-capsule:hover {
+  border-color: var(--color-gold-hover);
+  background: rgba(201, 165, 106, 0.1);
+}
+
+.scroll-capsule svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-gold);
+  animation: scroll-float 2.5s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Portrait Image
+   ========================================================================= */
+.hero-portrait {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-portrait);
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* =========================================================================
+   Keyframes
+   ========================================================================= */
+@keyframes scroll-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(0.5rem);
+    opacity: 1;
+  }
+}
+
+@keyframes bg-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* =========================================================================
+   Responsive Navigation
+   ========================================================================= */
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav-links {
+    display: none;
+  }
+  .mobile-nav {
+    display: block;
+  }
+}
+
+/* =========================================================================
+   Footer
+   ========================================================================= */
+.site-footer {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  padding: 3rem 0;
+}
+
+/* =========================================================================
+   Reveal on scroll (for non-hero sections)
+   ========================================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

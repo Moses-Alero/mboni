@@ -1,0 +1,207 @@
+---
+// ---------------------------------------------------------------------------
+// Header — for non-hero pages (about, experience, contact)
+// Design System v1.0 compliant
+// ---------------------------------------------------------------------------
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50"
+  style="
+    background: rgba(237, 234, 229, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  "
+>
+  <div class="container-wide flex items-center justify-between">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="font-medium text-2xl tracking-wide no-underline hover:no-underline"
+      style="
+        font-family: var(--font-display);
+        color: var(--color-ink);
+        transition: color 0.3s ease;
+      "
+      aria-label="Bonnici — Home"
+    >
+      Bonnic
+    </a>
+
+    <!-- Desktop nav links -->
+    <nav aria-label="Main navigation" class="desktop-nav-links">
+      <ul
+        style="
+          display: flex;
+          align-items: center;
+          gap: 2.5rem;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        "
+      >
+        <li>
+          <a
+            href="/experience/"
+            class="nav-link"
+            style="
+              color: var(--color-ink);
+              font-size: 1.125rem;
+            "
+          >
+            Portfolio
+          </a>
+        </li>
+        <li>
+          <a
+            href="/about/"
+            class="nav-link"
+            style="
+              color: var(--color-ink);
+              font-size: 1.125rem;
+            "
+          >
+            About
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- CTA Button -->
+    <a
+      href="/contact/"
+      class="btn-premium desktop-nav-links"
+      style="font-size: 0.8125rem; padding: 0.65rem 1.75rem;"
+    >
+      Contact Me
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="mobile-menu-toggle"
+      class="mobile-nav"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      style="
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        color: var(--color-ink);
+      "
+    >
+      <span
+        style="display: block; width: 1.5rem; height: 1px; background: currentColor;"
+      />
+      <span
+        style="display: block; width: 1.5rem; height: 1px; background: currentColor;"
+      />
+    </button>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div
+    id="mobile-menu"
+    style="
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--color-bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    "
+  >
+    <button
+      id="mobile-menu-close"
+      aria-label="Close navigation menu"
+      style="
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: var(--color-ink);
+      "
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    <a
+      href="/experience/"
+      style="
+        font-size: 2rem;
+        font-family: var(--font-display);
+        color: var(--color-ink);
+        text-decoration: none;
+      "
+    >
+      Portfolio
+    </a>
+    <a
+      href="/about/"
+      style="
+        font-size: 2rem;
+        font-family: var(--font-display);
+        color: var(--color-ink);
+        text-decoration: none;
+      "
+    >
+      About
+    </a>
+    <a href="/contact/" class="btn-premium" style="margin-top: 1rem;">
+      Contact Me
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const close = document.getElementById("mobile-menu-close");
+
+  function openMenu() {
+    if (menu) {
+      menu.style.opacity = "1";
+      menu.style.pointerEvents = "auto";
+    }
+    toggle?.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    if (menu) {
+      menu.style.opacity = "0";
+      menu.style.pointerEvents = "none";
+    }
+    toggle?.setAttribute("aria-expanded", "false");
+  }
+
+  toggle?.addEventListener("click", openMenu);
+  close?.addEventListener("click", closeMenu);
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>

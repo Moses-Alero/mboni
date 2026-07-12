@@ -1,0 +1,24 @@
+---
+// ---------------------------------------------------------------------------
+// Contact Page — dedicated contact form
+// Design System v1.0 compliant
+// ---------------------------------------------------------------------------
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactPage from "../components/ContactPage";
+import { PAGES } from "../data/site.config";
+
+const page = PAGES.contact;
+---
+
+<BaseLayout title={page.title} description={page.description} path={page.path}>
+  <ContactPage
+    label="CONTACT"
+    heading="Let's Connect"
+    description="If you'd like to get in touch, feel free to send a message. I'll respond as soon as possible."
+    formIntro="Send a message using the form below."
+    location="Miami, Florida"
+    email="captain@email.com"
+    ctaText="Send Message"
+    client:load
+  />
+</BaseLayout>
