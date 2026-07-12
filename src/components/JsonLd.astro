@@ -1,7 +1,6 @@
 ---
 // ---------------------------------------------------------------------------
-// JSON-LD Structured Data (Person schema) — critical for personal brand SEO
-// Renders a <script type="application/ld+json"> block
+// JSON-LD Structured Data — WebSite, BreadcrumbList, Person schemas
 // ---------------------------------------------------------------------------
 import { PERSON, SITE } from "../data/site.config";
 
@@ -13,7 +12,42 @@ const { path } = Astro.props;
 const pageUrl = `${SITE.url}${path}`;
 const imageUrl = `${SITE.url}${PERSON.photo.url}`;
 
-const jsonLd = {
+// Build breadcrumb from path segments
+const segments = path.split("/").filter(Boolean);
+const breadcrumbItems = [
+  {
+    "@type": "ListItem",
+    position: 1,
+    name: "Home",
+    item: SITE.url + "/",
+  },
+  ...segments.map((seg, i) => ({
+    "@type": "ListItem",
+    position: i + 2,
+    name: seg.charAt(0).toUpperCase() + seg.slice(1),
+    item: `${SITE.url}/${seg}/`,
+  })),
+];
+
+// WebSite schema
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.title,
+  url: SITE.url,
+  description:
+    "Captain Mikiel Bonnici — Maltese-American airline pilot with over 25,000 flight hours at American Airlines. Based in Miami, Florida.",
+};
+
+// BreadcrumbList schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbItems,
+};
+
+// Person schema
+const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: PERSON.name,
@@ -33,11 +67,6 @@ const jsonLd = {
   description: `${PERSON.jobTitle} at ${PERSON.employer} with over ${(PERSON.career.flightHours * 1000).toLocaleString()} flight hours. Maltese-American aviation professional based in ${PERSON.residence}.`,
   image: imageUrl,
   url: pageUrl,
-  sameAs: [
-    // Add social profiles here as they're created:
-    // "https://linkedin.com/in/...",
-    // "https://twitter.com/...",
-  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Miami",
@@ -60,4 +89,6 @@ const jsonLd = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 2)} />
+<script type="application/ld+json" set:html={JSON.stringify(webSiteSchema, null, 2)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema, null, 2)} />
+<script type="application/ld+json" set:html={JSON.stringify(personSchema, null, 2)} />
