@@ -59,7 +59,7 @@ export const PERSON = {
 
   // Primary photo alt text — used everywhere the headshot appears
   photo: {
-    url: "/images/mikiel-bonnici.png",
+    url: "/images/mikiel-bonnici.webp",
     alt: "Captain Mikiel Bonnici — Maltese-American airline pilot at American Airlines",
   },
 };
