@@ -30,8 +30,7 @@ const jsonLd = {
     "@type": "Place",
     name: PERSON.birthPlace,
   },
-  description:
-    `${PERSON.jobTitle} at ${PERSON.employer} with over ${PERSON.career.flightHours.toLocaleString()} flight hours. Maltese-American aviation professional based in ${PERSON.residence}.`,
+  description: `${PERSON.jobTitle} at ${PERSON.employer} with over ${(PERSON.career.flightHours * 1000).toLocaleString()} flight hours. Maltese-American aviation professional based in ${PERSON.residence}.`,
   image: imageUrl,
   url: pageUrl,
   sameAs: [

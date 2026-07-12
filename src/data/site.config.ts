@@ -44,7 +44,7 @@ export const PERSON = {
     employer: "American Airlines",
     currentPosition: "Captain",
     previousPosition: "First Officer",
-    flightHours: 25000,
+    flightHours: 25,
     keyMilestone: "Promoted from First Officer to Captain Pilot",
   },
 

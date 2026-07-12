@@ -400,10 +400,16 @@ export default function CareerMilestones({
           }
           .timeline-grid {
             grid-template-columns: 1fr !important;
+            gap: 3rem !important;
           }
           .timeline-grid > div {
             border-right: none !important;
             border-bottom: 1px solid var(--color-divider);
+            padding-bottom: 3rem !important;
+          }
+          .timeline-grid > div:last-child {
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
           }
         }
       `}</style>

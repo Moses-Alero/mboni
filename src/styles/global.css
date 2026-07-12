@@ -36,6 +36,18 @@
   --color-rule: #d9ceb6;
   --about-max-w: 1180px;
 
+  /* Portfolio page tokens */
+  --color-bg: #EFEAE0;
+  --color-bg-panel: #E1D9C8;
+  --color-navy: #141F29;
+  --color-ink: #211E19;
+  --color-ink-soft: #6C6558;
+  --color-cream: #EDE7DA;
+  --color-cream-soft: rgba(237, 231, 218, 0.62);
+  --color-gold: #A97C42;
+  --color-gold-bright: #C79A5D;
+  --color-line: rgba(33, 30, 25, 0.14);
+
   /* ---- Overlay ---- */
   --color-overlay: rgba(0, 0, 0, 0.35);
 

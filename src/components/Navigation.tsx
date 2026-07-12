@@ -3,7 +3,7 @@
 // Design System v1.0 compliant
 // ---------------------------------------------------------------------------
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -29,6 +29,7 @@ const fadeDown = {
 // ---------------------------------------------------------------------------
 export default function Navigation({ transparent = false }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (!transparent) return;
@@ -37,7 +38,6 @@ export default function Navigation({ transparent = false }: NavigationProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [transparent]);
 
-  // Determine colors based on state
   const isDark = transparent && !scrolled;
   const textColor = isDark ? "var(--color-white)" : "var(--color-ink)";
   const bgStyle = transparent
@@ -45,6 +45,12 @@ export default function Navigation({ transparent = false }: NavigationProps) {
       ? { background: "rgba(237, 234, 229, 0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }
       : {}
     : { background: "rgba(237, 234, 229, 0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" };
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/experience/", label: "Portfolio" },
+    { href: "/about/", label: "About" },
+  ];
 
   return (
     <>
@@ -65,67 +71,21 @@ export default function Navigation({ transparent = false }: NavigationProps) {
         }}
       >
         <div className="container-wide" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          {/* Logo */}
-          <a
-            href="/"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "1.5rem",
-              fontWeight: 500,
-              letterSpacing: "0.04em",
-              color: textColor,
-              textDecoration: "none",
-              transition: "color 0.5s ease",
-            }}
-            aria-label="Bonnici — Home"
-          >
-            Bonnic
-          </a>
-
           {/* Desktop nav links */}
           <nav aria-label="Main navigation" className="desktop-nav-links">
-            <ul
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "2.5rem",
-                listStyle: "none",
-                margin: 0,
-                marginLeft: "3rem",
-                padding: 0,
-              }}
-            >
-              <li>
-                <a
-                  href="/experience/"
-                  className="nav-link"
-                  style={{
-                    color: textColor,
-                    transition: "color 0.5s ease",
-                  }}
-                >
-                  Portfolio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/about/"
-                  className="nav-link"
-                  style={{
-                    color: textColor,
-                    transition: "color 0.5s ease",
-                  }}
-                >
-                  About
-                </a>
-              </li>
+            <ul style={{ display: "flex", alignItems: "center", gap: "2.5rem", listStyle: "none", margin: 0, marginLeft: "3rem", padding: 0 }}>
+              {navLinks.map(link => (
+                <li key={link.href}>
+                  <a href={link.href} className="nav-link" style={{ color: textColor, transition: "color 0.5s ease" }}>{link.label}</a>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          {/* Contact button */}
+          {/* Desktop Contact button */}
           <a
             href="/contact/"
-            className="btn-premium"
+            className="btn-premium desktop-nav-links"
             style={{
               fontSize: "0.8125rem",
               padding: "0.65rem 1.75rem",
@@ -152,8 +112,72 @@ export default function Navigation({ transparent = false }: NavigationProps) {
           >
             Contact Me
           </a>
+
+          {/* Mobile hamburger */}
+          <button
+            className="mobile-nav-toggle"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation menu"
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              padding: "0.5rem",
+              display: "none",
+              flexDirection: "column",
+              gap: "5px",
+              color: textColor,
+              transition: "color 0.5s ease",
+            }}
+          >
+            <span style={{ display: "block", width: "1.5rem", height: "1px", background: "currentColor" }} />
+            <span style={{ display: "block", width: "1.5rem", height: "1px", background: "currentColor" }} />
+          </button>
         </div>
       </motion.header>
+
+      {/* Mobile menu overlay */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 60,
+              background: "var(--color-bg-primary)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2rem",
+            }}
+          >
+            <button
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation menu"
+              style={{ position: "absolute", top: "1.5rem", right: "1.5rem", background: "transparent", border: "none", cursor: "pointer", padding: "0.5rem", color: "var(--color-ink)" }}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M18 6L6 18M6 6l12 12" /></svg>
+            </button>
+            {navLinks.map(link => (
+              <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)} style={{ fontSize: "2rem", fontFamily: "var(--font-display)", color: "var(--color-ink)", textDecoration: "none" }}>{link.label}</a>
+            ))}
+            <a href="/contact/" onClick={() => setMobileOpen(false)} className="btn-premium" style={{ marginTop: "1rem", borderRadius: 0 }}>Contact Me</a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile responsive CSS */}
+      <style>{`
+        @media (max-width: 768px) {
+          .desktop-nav-links { display: none !important; }
+          .mobile-nav-toggle { display: flex !important; }
+        }
+      `}</style>
     </>
   );
 }

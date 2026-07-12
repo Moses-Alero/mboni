@@ -17,20 +17,6 @@ const currentPath = Astro.url.pathname;
   "
 >
   <div class="container-wide flex items-center justify-between">
-    <!-- Logo -->
-    <a
-      href="/"
-      class="font-medium text-2xl tracking-wide no-underline hover:no-underline"
-      style="
-        font-family: var(--font-display);
-        color: var(--color-ink);
-        transition: color 0.3s ease;
-      "
-      aria-label="Bonnici — Home"
-    >
-      Bonnic
-    </a>
-
     <!-- Desktop nav links -->
     <nav aria-label="Main navigation" class="desktop-nav-links">
       <ul
@@ -43,6 +29,18 @@ const currentPath = Astro.url.pathname;
           padding: 0;
         "
       >
+        <li>
+          <a
+            href="/"
+            class="nav-link"
+            style="
+              color: var(--color-ink);
+              font-size: 1.125rem;
+            "
+          >
+            Home
+          </a>
+        </li>
         <li>
           <a
             href="/experience/"
@@ -98,10 +96,10 @@ const currentPath = Astro.url.pathname;
     >
       <span
         style="display: block; width: 1.5rem; height: 1px; background: currentColor;"
-      />
+      ></span>
       <span
         style="display: block; width: 1.5rem; height: 1px; background: currentColor;"
-      />
+      ></span>
     </button>
   </div>
 
@@ -145,7 +143,7 @@ const currentPath = Astro.url.pathname;
         stroke="currentColor"
         stroke-width="1.5"
       >
-        <path d="M18 6L6 18M6 6l12 12" />
+        <path d="M18 6L6 18M6 6l12 12"></path>
       </svg>
     </button>
 

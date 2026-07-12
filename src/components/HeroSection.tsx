@@ -115,18 +115,7 @@ function AnimatedCounter({
 // Scroll indicator — gold capsule with arrow icon
 // ---------------------------------------------------------------------------
 function ScrollIndicator() {
-  // Lock scrolling on mount
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, []);
-
   const handleClick = () => {
-    // Unlock scrolling
-    document.body.style.overflow = "";
-
     const lenis = (window as any).__lenis;
     const next = document.getElementById("about-section");
 
